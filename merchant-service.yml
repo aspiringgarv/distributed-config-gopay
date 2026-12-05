@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: ${MERCHANT_DB_URL:jdbc:postgresql://localhost:5432/gopay_merchant}
+    url: ${MERCHANT_DB_URL:jdbc:postgresql://localhost:5432/garv}
     username: ${MERCHANT_DB_USER:postgres}
     password: ${MERCHANT_DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver

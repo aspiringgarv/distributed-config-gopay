@@ -6,7 +6,7 @@ webhook:
 
 spring:
   datasource:
-    url: ${OPERATIONS_DB_URL:jdbc:postgresql://localhost:5432/gopay_operations}
+    url: ${OPERATIONS_DB_URL:jdbc:postgresql://localhost:5432/garv}
     username: ${OPERATIONS_DB_USER:postgres}
     password: ${OPERATIONS_DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver

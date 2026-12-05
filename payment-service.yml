@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: ${PAYMENT_DB_URL:jdbc:postgresql://localhost:5432/gopay_payment}
+    url: ${PAYMENT_DB_URL:jdbc:postgresql://localhost:5432/garv}
     username: ${PAYMENT_DB_USER:postgres}
     password: ${PAYMENT_DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
