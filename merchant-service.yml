@@ -16,6 +16,9 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
+webhook:
+  master-key: ${WEBHOOK_MASTER_KEY:MLeltOMSSQq8wOwZpKRw89k6rnB0D4SQ7QfjRJgvmWo=}
+
 jwt:
   secret: ${JWT_SECRET:n8DGCnOyMzBkL13OGoPm6oQGifPNh+qscfe9hoo8hIM=}
   expiration-ms: ${JWT_EXPIRATION_MS:900000}
