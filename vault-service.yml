@@ -1,0 +1,18 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+vault:
+  master-key: ${VAULT_MASTER_KEY:SXYSLusUAle+id1vTY43KJ8U53hH7WGEHDtdCMtSs7E=}
+
+spring:
+  datasource:
+    url: ${VAULT_DB_URL:jdbc:postgresql://localhost:5432/gopay_vault}
+    username: ${VAULT_DB_USER:postgres}
+    password: ${VAULT_DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect

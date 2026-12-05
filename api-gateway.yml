@@ -1,0 +1,58 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: auth-public
+          uri: lb://merchant-service
+          predicates:
+            - Path=/v1/auth/**
+
+        - id: merchant-dashboard
+          uri: lb://merchant-service
+          predicates:
+            - Path=/v1/merchants/**, /v1/admin/**
+
+        - id: payment-api
+          uri: lb://payment-service
+          predicates:
+            - Path=/v1/orders/**, /v1/payments/**
+
+        - id: vault-api
+          uri: lb://vault-service
+          predicates:
+            - Path=/v1/vault/**
+
+        - id: operations-dashboard
+          uri: lb://operations-service
+          predicates:
+            - Path=/v1/merchants/settlements/**, /v1/merchants/webhooks/deliveries/**
+
+jwt:
+  secret: ${JWT_SECRET:n8DGCnOyMzBkL13OGoPm6oQGifPNh+qscfe9hoo8hIM=}
+
+gopay:
+  merchant-context:
+    enabled: false
+
+gateway:
+  auth:
+    public-paths:
+      - /v1/auth/**
+      - /v1/webhooks/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
