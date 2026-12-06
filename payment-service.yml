@@ -17,11 +17,15 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
   cloud:
     openfeign:
+      circuitbreaker:
+        enabled: true
       client:
         config:
           vault-service:
             connect-timeout: 2000
             read-timeout: 5000
+
+spring.cloud.circuitbreaker.resilience4j.enabled: true
 
 resilience4j:
   circuitbreaker:
